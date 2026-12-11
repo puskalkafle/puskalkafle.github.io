@@ -39,7 +39,6 @@
         "description": "Senior Frontend Engineer with 10+ years of experience combining UX design and frontend development — Angular, TypeScript, design systems, web accessibility and frontend performance. Founder of ProductImageUpscale AI.",
         "url": "https://puskalkafle.com.np/",
         "image": "https://puskalkafle.com.np/assets/img/projects/portrait-art.png",
-        "email": "mailto:puskal_kafle@yahoo.com",
         "worksFor": { "@type": "Organization", "name": "ITONICS", "url": "https://www.itonics-innovation.com/" },
         "alumniOf": { "@type": "CollegeOrUniversity", "name": "Kathmandu University" },
         "address": { "@type": "PostalAddress", "addressLocality": "Kathmandu", "addressCountry": "NP" },
@@ -198,7 +197,7 @@
       <h1>Puskal Kafle</h1>
       <p class="role">Senior Frontend Engineer · UI/UX</p>
       <p class="contact">
-        <a href="mailto:puskal_kafle@yahoo.com">puskal_kafle@yahoo.com</a> |
+        <span data-resume-email></span>
         Kathmandu, Nepal |
         <a href="https://puskalkafle.com.np">puskalkafle.com.np</a> |
         <a href="https://www.linkedin.com/in/puskal/">linkedin.com/in/puskal</a>
@@ -318,5 +317,17 @@
 
   </main>
 
+  <script>
+    (() => {
+      const el = document.querySelector('[data-resume-email]');
+      if (!el) return;
+      const addr = [117,122,120,112,102,113,100,112,102,107,113,106,69,126,102,109,116,116,51,104,116,114]
+        .map((c) => String.fromCharCode(c - 5)).join('');
+      const a = document.createElement('a');
+      a.href = 'mai' + 'lto:' + addr;
+      a.textContent = addr;
+      el.append(a, ' |');
+    })();
+  </script>
 </body>
 </html>

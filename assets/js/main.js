@@ -208,19 +208,45 @@ document.documentElement.classList.add('js');
     });
   }
 
-  /* ---------- copy email ---------- */
-  const copyBtn = document.querySelector('[data-copy-email]');
+  /* ---------- contact email (assembled on interaction only; hidden from crawlers) ---------- */
+  const EMAIL_CODES = [117, 122, 120, 112, 102, 113, 100, 112, 102, 107, 113, 106, 69, 126, 102, 109, 116, 116, 51, 104, 116, 114];
+  const getEmail = () => EMAIL_CODES.map((c) => String.fromCharCode(c - 5)).join('');
+  const openEmailBtn = document.querySelector('[data-email-open]');
+  const copyEmailBtn = document.querySelector('[data-email-copy]');
+  const revealEmailBtn = document.querySelector('[data-email-reveal]');
+  const emailSlot = document.querySelector('[data-email-slot]');
   const copyStatus = document.querySelector('[data-copy-status]');
-  if (copyBtn) {
-    const defaultLabel = copyBtn.textContent.trim();
+
+  const showAddress = () => {
+    if (!emailSlot || emailSlot.dataset.revealed) return;
+    const addr = getEmail();
+    const link = document.createElement('a');
+    link.className = 'footer__revealed';
+    link.href = `mai` + `lto:${addr}`;
+    link.textContent = addr;
+    emailSlot.replaceChildren(link);
+    emailSlot.dataset.revealed = 'true';
+  };
+
+  if (openEmailBtn) {
+    openEmailBtn.addEventListener('click', () => {
+      location.href = `mai` + `lto:${getEmail()}`;
+    });
+  }
+  if (revealEmailBtn) {
+    revealEmailBtn.addEventListener('click', showAddress);
+  }
+  if (copyEmailBtn) {
+    const defaultLabel = copyEmailBtn.textContent.trim();
     let timer = 0;
-    copyBtn.addEventListener('click', async () => {
-      const email = copyBtn.dataset.copyEmail;
+    copyEmailBtn.addEventListener('click', async () => {
+      const addr = getEmail();
+      showAddress();
       try {
-        await navigator.clipboard.writeText(email);
+        await navigator.clipboard.writeText(addr);
       } catch {
         const ta = document.createElement('textarea');
-        ta.value = email;
+        ta.value = addr;
         ta.setAttribute('readonly', '');
         ta.style.position = 'fixed';
         ta.style.opacity = '0';
@@ -229,11 +255,11 @@ document.documentElement.classList.add('js');
         document.execCommand('copy');
         ta.remove();
       }
-      copyBtn.textContent = 'Copied ✓';
-      if (copyStatus) copyStatus.textContent = `Copied ${email} to clipboard`;
+      copyEmailBtn.textContent = 'Copied ✓';
+      if (copyStatus) copyStatus.textContent = `Copied ${addr} to clipboard`;
       clearTimeout(timer);
       timer = setTimeout(() => {
-        copyBtn.textContent = defaultLabel;
+        copyEmailBtn.textContent = defaultLabel;
         if (copyStatus) copyStatus.textContent = '';
       }, 2400);
     });
