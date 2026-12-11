@@ -61,22 +61,22 @@
       /* the massif — Nuptse / Everest / Lhotse — pinned to mid-depth layers */
       float window = smoothstep(0.1, 0.35, t) * (1.0 - smoothstep(0.45, 0.7, t));
       float massif =
-        peak((x - 0.02) * uAspect, 0.0, 0.34, 0.5) +
-        peak((x - 0.30) * uAspect, 0.0, 0.16, 1.15) +
-        peak((x - 0.52) * uAspect, 0.0, 0.22, 0.75);
+        peak((x - 0.08) * uAspect, 0.0, 0.34, 0.5) +
+        peak((x - 0.36) * uAspect, 0.0, 0.16, 1.15) +
+        peak((x - 0.58) * uAspect, 0.0, 0.22, 0.75);
       massif *= window;
       /* quiet the fbm around the summit so its height stays deterministic
          (the plume emitter is aimed at it from JS) */
-      /* on wide screens the massif towers over the flattened horizon,
-         like the real skyline; portrait keeps it in scale with the range */
+      /* on wide screens the massif rises cleanly in the right-hand sky,
+         balancing the left-aligned headline without competing with it */
       float h = ridge(ax * 1.9 + t * 31.7) * mix(0.5, 1.0, t)
               * (1.0 - 0.5 * clamp(massif, 0.0, 1.15) / 1.15)
               + massif * mix(1.0, 1.45, uWide);
 
-      /* portrait: tall field behind the type; wide: range grounded on the
-         bottom edge, out of the reading path (motion stays peripheral) */
-      float yBase = mix(mix(0.40, -0.28, t), mix(-0.52, -1.04, t), uWide);
-      float amp = mix(mix(0.12, 0.30, t), mix(0.10, 0.24, t), uWide);
+      /* portrait: tall field behind the type; wide: lifted slightly into the
+         open right sky so Everest anchors the hero visually */
+      float yBase = mix(mix(0.40, -0.28, t), mix(-0.18, -0.82, t), uWide);
+      float amp = mix(mix(0.12, 0.30, t), mix(0.15, 0.30, t), uWide);
       float y = yBase + h * amp;
       /* depth parallax */
       x += uPar.x * mix(0.006, 0.05, t);
@@ -91,9 +91,9 @@
       /* drifting band of light across the range; scattered points glow */
       float light = 0.55 + 0.45 * noise(ax * 1.4 - uTime * 0.06 + t * 7.0);
       float edge = smoothstep(1.05, 0.7, abs(x));
-      /* wide: dim leftward so foothills stay quiet under the CTA/tagline text */
-      edge *= mix(1.0, 0.45 + 0.55 * smoothstep(-1.1, 0.3, x), uWide);
-      vAlpha = mix(0.34, 0.6, t) * mix(1.0, 1.35, uWide) * edge * light * (1.0 + force * 1.4);
+      /* wide: dim leftward so foothills stay quiet behind the headline & CTAs */
+      edge *= mix(1.0, 0.26 + 0.74 * smoothstep(-0.85, 0.25, x), uWide);
+      vAlpha = mix(0.34, 0.6, t) * mix(1.0, 1.4, uWide) * edge * light * (1.0 + force * 1.4);
 
       float snow = smoothstep(0.7, 1.1, h);
       vColor = mix(vec3(0.95, 0.94, 0.91), vec3(1.00, 0.62, 0.18), max(snow * 0.7, force * 0.5));
@@ -196,9 +196,9 @@
   const T = 0.4;
   const mixN = (a, b, m) => a + (b - a) * m;
   const summitY = (wide) =>
-    mixN(mixN(0.40, -0.28, T), mixN(-0.52, -1.04, T), wide) +
+    mixN(mixN(0.40, -0.28, T), mixN(-0.18, -0.82, T), wide) +
     (1.15 * mixN(1.0, 1.45, wide) + 0.2) *
-    mixN(mixN(0.12, 0.30, T), mixN(0.10, 0.24, T), wide);
+    mixN(mixN(0.12, 0.30, T), mixN(0.15, 0.30, T), wide);
 
   gl.enable(gl.BLEND);
   gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE, gl.ONE, gl.ONE);
@@ -244,7 +244,7 @@
     gl.uniform1f(plumeU.time, time);
     gl.uniform2f(plumeU.par, px, py);
     gl.uniform1f(plumeU.dpr, dpr);
-    gl.uniform2f(plumeU.summit, 0.30, summitY(wide));
+    gl.uniform2f(plumeU.summit, 0.36, summitY(wide));
     gl.drawArrays(gl.POINTS, 0, PLUME);
   };
 
