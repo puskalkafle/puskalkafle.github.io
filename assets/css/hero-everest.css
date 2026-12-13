@@ -1,0 +1,164 @@
+/* ============================================================
+   HERO — Everest at last light
+   Replaces the WebGL point ridge (hero-ridge.js). Load after style.css;
+   every rule is scoped to .hero--everest, so no other page or section
+   is touched.
+
+   What is on screen, back to front:
+     .hero__layer--peak   the picture (always there: first paint, fallback)
+     .hero__layer--mist   two drifting mist layers, CSS only
+     .hero__live          the live 3D scene, a <canvas> that hero-everest.js
+                          adds and fades in when the browser can run it
+     .hero__shade         scrims that keep the copy readable
+   style.css's reduced-motion block already switches the drift and the
+   fades off; hero-everest.js does not start the 3D scene in that case.
+   ============================================================ */
+
+.hero--everest {
+  overflow: hidden;            /* drifting mist and parallax never spill */
+  isolation: isolate;
+  /* set by hero-everest.js: pointer x/y in -1..1, scroll progress in 0..1 */
+  --hx: 0; --hy: 0; --hs: 0;
+}
+/* the old saffron glow — the light on the summit replaces it */
+.hero--everest::before { content: none; }
+
+/* --- scene: full-bleed behind the type -------------------------------- */
+.hero--everest > .hero__scene {
+  /* style.css sets .hero > * to relative; the scene is the one child that
+     sits behind the others, so it comes first in the DOM and goes absolute */
+  position: absolute; inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  animation: everest-in 1.1s var(--ease) both;
+}
+/* When WebGL2 is booting, keep the still poster hidden so Everest reveals once
+   as the live 3D scene instead of morphing between two renders */
+.everest-boot .hero--everest > .hero__scene { animation: none; }
+.everest-boot .hero--everest:not(.hero--fallback) .hero__layer {
+  opacity: 0;
+  transition: opacity 1.1s ease-out;
+}
+.everest-boot .hero--everest.hero--fallback .hero__layer {
+  opacity: 1;
+  transition: opacity 1.1s ease-out;
+}
+.hero__layer {
+  /* a little bleed on every side so parallax never shows an edge */
+  position: absolute; inset: -4% -2% -2%;
+  will-change: transform;
+}
+.hero__layer img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; max-width: none;
+  object-fit: cover;
+  /* keeps the summit right of centre and in the upper third at any ratio */
+  object-position: 65% 30%;
+}
+.hero__layer--peak {
+  transform: translate3d(calc(var(--hx) * -8px), calc(var(--hy) * -5px + var(--hs) * 3%), 0);
+}
+.hero__layer--mist {
+  transform: translate3d(calc(var(--hx) * -18px), calc(var(--hy) * -9px + var(--hs) * 1.5%), 0);
+}
+.hero__mist { animation: everest-mist 52s ease-in-out infinite alternate; }
+.hero__mist--far {
+  opacity: 0.6;
+  animation: everest-mist-far 84s ease-in-out infinite alternate;
+}
+.hero--everest.is-offscreen .hero__mist { animation-play-state: paused; }
+
+/* --- live scene --------------------------------------------------------- */
+/* covers the picture exactly (same framing), under the scrims */
+.hero__live {
+  position: absolute; inset: 0;
+  display: block; width: 100%; height: 100%;
+  opacity: 0;
+  transition: opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero--fallback .hero__live {
+  transition: opacity 2s ease-in-out;
+}
+.hero--live .hero__live { opacity: 1; }
+/* once the canvas has faded in, the layers under it need not be painted */
+.hero--live .hero__layer { visibility: hidden; transition: visibility 0s 2.1s; }
+.hero--live .hero__mist { animation-play-state: paused; }
+
+/* text protection: dark from the left for the copy, a short fade into the
+   page at the bottom, and a soft top edge for the nav */
+.hero__shade {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(26, 24, 21, 0.9) 0%, rgba(26, 24, 21, 0.78) 24%, rgba(26, 24, 21, 0.44) 42%, rgba(26, 24, 21, 0) 61%),
+    linear-gradient(0deg, var(--bg) 0%, rgba(26, 24, 21, 0.62) 8%, rgba(26, 24, 21, 0.12) 18%, rgba(26, 24, 21, 0) 26%),
+    linear-gradient(180deg, rgba(26, 24, 21, 0.85) 0%, rgba(26, 24, 21, 0) 16%);
+}
+
+@keyframes everest-in { from { opacity: 0; } }
+@keyframes everest-mist {
+  from { transform: translate3d(-2.6%, 0, 0); }
+  to   { transform: translate3d(2.6%, 0, 0); }
+}
+@keyframes everest-mist-far {
+  from { transform: translate3d(3%, -3%, 0) scale(1.12); }
+  to   { transform: translate3d(-3%, -3%, 0) scale(1.12); }
+}
+
+/* --- copy: small adjustments so nothing lands on lit rock ---------------- */
+/* status moves under the name (on the right it sat on the mountain) */
+.hero--everest .hero__meta { flex-direction: column; align-items: flex-start; gap: 8px; }
+.hero--everest .hero__status { display: flex; align-items: center; gap: 10px; }
+.hero--everest .hero__status::before {
+  content: '';
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent);
+}
+/* the outline button needs a stronger edge and a tint over a picture */
+.hero--everest .btn-pill:not(.btn-pill--solid):not(:hover) {
+  border-color: rgba(242, 239, 233, 0.24);
+  background: rgba(26, 24, 21, 0.38);
+}
+/* names the mountain, bottom right */
+.hero--everest > .hero__caption {
+  position: absolute; right: var(--pad); bottom: clamp(28px, 4vh, 44px);
+  margin-bottom: 6px;
+  text-align: right;
+  font-size: 0.75rem; line-height: 1.7; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--muted);
+}
+.hero__caption b { font-weight: 400; color: var(--accent-soft); }
+
+@media (max-width: 860px) {
+  .hero--everest > .hero__caption { display: none; }
+}
+
+/* --- portrait tablets: the copy sits under the mountain, so shade from below */
+@media (min-width: 701px) and (max-aspect-ratio: 1/1) {
+  .hero__shade {
+    background:
+      linear-gradient(0deg, var(--bg) 0%, rgba(26, 24, 21, 0.88) 20%, rgba(26, 24, 21, 0.6) 40%, rgba(26, 24, 21, 0) 62%),
+      linear-gradient(180deg, rgba(26, 24, 21, 0.85) 0%, rgba(26, 24, 21, 0) 16%);
+  }
+}
+
+/* --- phones: picture on top, copy below ----------------------------------- */
+@media (max-width: 700px) {
+  .hero--everest { padding-top: 0; justify-content: flex-start; }
+  .hero--everest > .hero__scene {
+    position: relative; inset: auto;
+    flex: none;
+    /* as tall as the screen allows once the copy has its room */
+    height: clamp(230px, calc(100svh - 445px), 460px);
+    margin: 0 calc(var(--pad) * -1) -72px;
+  }
+  /* keeps the copy at the bottom of the first screen when there is spare room */
+  .hero--everest .hero__meta { margin-top: auto; }
+  .hero__layer { inset: -4% -3% 0; }
+  .hero__layer img { object-position: 50% 0%; }
+  .hero__shade {
+    background:
+      /* fixed distances: the first lines of copy overlap the last 72px */
+      linear-gradient(0deg, var(--bg) 0, var(--bg) 24px, rgba(26, 24, 21, 0.84) 72px, rgba(26, 24, 21, 0.45) 124px, rgba(26, 24, 21, 0) 210px),
+      linear-gradient(180deg, rgba(26, 24, 21, 0.8) 0, rgba(26, 24, 21, 0) 96px);
+  }
+}
