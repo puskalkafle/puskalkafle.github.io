@@ -13,7 +13,6 @@
     <a href="https://www.linkedin.com/in/puskal/"><img src="https://img.shields.io/badge/LinkedIn-puskal-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
     <a href="https://x.com/Puskal"><img src="https://img.shields.io/badge/X-@Puskal-000000?style=for-the-badge&logo=x&logoColor=white" alt="Twitter/X" /></a>
     <a href="https://www.framer.com/@puskal-kafle/"><img src="https://img.shields.io/badge/Framer-@puskal--kafle-0055FF?style=for-the-badge&logo=framer&logoColor=white" alt="Framer" /></a>
-    <a href="mailto:puskal_kafle@yahoo.com"><img src="https://img.shields.io/badge/Email-puskal__kafle@yahoo.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
   </p>
 
   > *"Engineering AI products with high-craft design and zero friction."*
@@ -145,7 +144,6 @@ I'm always excited to discuss UX engineering, web frontend challenges, product d
 * 💼 **LinkedIn**: [linkedin.com/in/puskal](https://www.linkedin.com/in/puskal/)
 * 🐦 **X / Twitter**: [@Puskal](https://x.com/Puskal)
 * 🎨 **Framer Profile**: [framer.com/@puskal-kafle](https://www.framer.com/@puskal-kafle/)
-* ✉️ **Email**: [puskal_kafle@yahoo.com](mailto:puskal_kafle@yahoo.com)
 * 📄 **Download Résumé**: [PDF Version](https://puskalkafle.com.np/assets/Puskal_Kafle_Resume.pdf)
 
 ---
