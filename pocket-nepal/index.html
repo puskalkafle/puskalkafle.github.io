@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket Nepal — Interactive 3D Miniature Nepal Map &amp; Tour</title>
+<meta name="description" content="Explore Nepal in 3D: spin a floating miniature island featuring Everest, Boudhanath Stupa, Durbar Square, Phewa Lake, Chitwan &amp; Lukla with real field audio.">
+<meta name="author" content="Puskal Kafle">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="keywords" content="Pocket Nepal, 3D Nepal, interactive 3D map Nepal, miniature Nepal 3D animation, Three.js Nepal, WebGL 3D island, Mount Everest 3D, Boudhanath Stupa 3D, Kathmandu Durbar Square 3D, Phewa Lake Pokhara, Chitwan National Park, Lukla Airport, virtual tour Nepal, Puskal Kafle">
+<meta name="geo.region" content="NP">
+<meta name="geo.placename" content="Nepal">
+<meta name="theme-color" content="#123f8f">
+<link rel="canonical" href="https://puskalkafle.com.np/pocket-nepal">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Puskal Kafle">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://puskalkafle.com.np/pocket-nepal">
+<meta property="og:title" content="Pocket Nepal — Interactive 3D Miniature Nepal">
+<meta property="og:description" content="A living miniature Nepal in 3D. Explore Everest, Lukla, Durbar Square, Boudhanath Stupa, Phewa Lake &amp; Chitwan by day or night with real field recordings and a narrated tour.">
+<meta property="og:image" content="https://puskalkafle.com.np/assets/img/projects/pocket-nepal-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pocket Nepal interactive 3D miniature island featuring Himalayan peaks, Kathmandu temples, Phewa Lake, and Chitwan jungle">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@Puskal">
+<meta name="twitter:title" content="Pocket Nepal — Interactive 3D Miniature Nepal">
+<meta name="twitter:description" content="Turn, zoom and explore a living 3D miniature Nepal — Everest, Boudhanath Stupa, Durbar Square, Phewa Lake &amp; Chitwan with real field audio.">
+<meta name="twitter:image" content="https://puskalkafle.com.np/assets/img/projects/pocket-nepal-og.png">
+<meta name="twitter:image:alt" content="Pocket Nepal interactive 3D miniature island">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&display=swap">
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://puskalkafle.com.np/pocket-nepal#app",
+      "name": "Pocket Nepal",
+      "alternateName": "Pocket Nepal 3D",
+      "url": "https://puskalkafle.com.np/pocket-nepal",
+      "description": "A living miniature Nepal in 3D: a floating interactive island built with Three.js and WebGL2 featuring Mount Everest, Lukla Airport, Boudhanath Stupa, Pashupatinath Temple, Durbar Square, Phewa Lake, Chitwan National Park, day/night lighting, real field recordings from Nepal, 50 travel cards, a 12-stop narrated tour, trip list and 4K postcards.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires a modern browser with WebGL2 support",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "image": "https://puskalkafle.com.np/assets/img/projects/pocket-nepal-og.png",
+      "screenshot": "https://puskalkafle.com.np/assets/img/projects/pocket-nepal-cover.webp",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "@id": "https://puskalkafle.com.np/#person",
+        "name": "Puskal Kafle",
+        "url": "https://puskalkafle.com.np/"
+      },
+      "creator": {
+        "@id": "https://puskalkafle.com.np/#person"
+      },
+      "keywords": "3D Nepal, interactive 3D map, Three.js, WebGL2, miniature world, Mount Everest 3D, Nepal virtual tour, Boudhanath Stupa, Durbar Square, Phewa Lake, Chitwan National Park",
+      "featureList": [
+        "Interactive 3D floating island built with Three.js and WebGL2",
+        "50 discoverable landmarks, wildlife, food, culture and trekking spots",
+        "12-stop narrated guided tour",
+        "Real-time day and night lighting mode",
+        "Real field recordings from Nepal and the Himalayas",
+        "Real Himalayan peak shapes from Copernicus WorldDEM-30 elevation data",
+        "Trip list saved locally in the browser",
+        "4K picture export and shareable postcards"
+      ],
+      "about": {
+        "@type": "Country",
+        "name": "Nepal",
+        "sameAs": "https://en.wikipedia.org/wiki/Nepal"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://puskalkafle.com.np/" },
+        { "@type": "ListItem", "position": 2, "name": "Pocket Nepal Story", "item": "https://puskalkafle.com.np/work/pocket-nepal" },
+        { "@type": "ListItem", "position": 3, "name": "Pocket Nepal 3D", "item": "https://puskalkafle.com.np/pocket-nepal" }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "name": "Featured Landmarks in Pocket Nepal 3D",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Mount Everest & Lukla Airport" },
+        { "@type": "ListItem", "position": 2, "name": "Boudhanath Stupa" },
+        { "@type": "ListItem", "position": 3, "name": "Pashupatinath Temple" },
+        { "@type": "ListItem", "position": 4, "name": "Nyatapola Temple & Durbar Square" },
+        { "@type": "ListItem", "position": 5, "name": "Phewa Lake & Tal Barahi" },
+        { "@type": "ListItem", "position": 6, "name": "Chitwan National Park & One-horned Rhinoceros" },
+        { "@type": "ListItem", "position": 7, "name": "Lumbini & Janaki Mandir" },
+        { "@type": "ListItem", "position": 8, "name": "Ilam Tea Gardens & Hill Village" }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+/* Crimson and blue from the flag, and tabs hung like prayer flags. The scene has its own day and night, so one look serves both themes. */
+:root{color-scheme:light;--ink:#1c2340;--crimson:#c2183a;--blue:#123f8f;--paper:#fffaf0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+html,body{height:100%;margin:0}body{overflow:hidden;background:#a9d3ea;color:var(--ink);font:16px/1.45 Mukta,"Noto Sans Devanagari",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}:focus-visible{outline:3px solid var(--crimson);outline-offset:2px}h1,h2,p{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{position:fixed;inset:0;background:#9fc0dd;--edge:clamp(12px,2.2vw,36px);--foot:0px;--hang:74px;--lift:calc(var(--foot) + var(--hang) + 34px);--panel:var(--paper);--text:var(--ink);--accent:var(--crimson);--hover:#1c234014;--line:#1c234024;--shade:0 2px 10px #1c234030}
+#stage.dark{--panel:#1a2244;--text:#f6eddc;--accent:#ff9aa8;--hover:#ffffff1c;--line:#ffffff2e;--shade:0 2px 12px #0006}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-4px}#scene.grab{cursor:grabbing}
+.panel{background:var(--panel);color:var(--text);border-radius:12px;box-shadow:var(--shade);transition:background .6s,color .6s}
+/* the name stands on the picture itself; a little shade in the corner keeps it readable over snow and cloud */
+#head{position:absolute;left:0;top:0;display:flex;align-items:center;gap:11px;pointer-events:none;padding:calc(clamp(12px,1.8vw,28px) + 7px) 150px 70px calc(var(--edge) + 2px);color:#fff;background:radial-gradient(farthest-side at 0 0,#0d143073,#0d143000)}
+#brand{display:flex;align-items:center;gap:inherit;color:inherit;pointer-events:auto;border-radius:8px;outline-color:#fff}#head svg{height:36px;width:auto;filter:drop-shadow(0 1px 3px #0d143080)}#brand span{font:700 clamp(25px,2.3vw,32px)/1 Mukta,sans-serif;letter-spacing:-.01em;white-space:nowrap;text-shadow:0 1px 2px #0d143099,0 2px 14px #0d143080}
+/* three things stay in sight: explore, sound, menu. The menu holds the rest, and all of it fades while the visitor only watches */
+#tools{position:absolute;right:var(--edge);top:clamp(12px,1.8vw,28px);display:flex;gap:2px;padding:4px}#b-explore{position:relative;display:flex;align-items:center;gap:7px;height:44px;padding:0 14px 0 10px;border-radius:9px;font-weight:600;transition:background .15s}:is(#b-explore,#b-more)[aria-expanded=true]{background:var(--blue);color:#fff}
+#menu{position:absolute;right:var(--edge);top:calc(clamp(12px,1.8vw,28px) + 60px);z-index:3;width:262px;padding:6px;max-height:calc(100% - 90px);overflow:auto;transform-origin:100% 0;animation:drop .16s ease-out}@keyframes drop{from{opacity:0;scale:.96}}
+.item{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 10px;border-radius:8px;font-weight:500;text-align:left}.item span{flex:1}.item kbd{opacity:.7}#zoom{display:flex;align-items:center;gap:2px;margin-top:6px;padding:6px 0 0 10px;border-top:1px solid var(--line);font-weight:500}#zoom span{flex:1}
+:is(#b-explore,.item,#b-tour) svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.item .b,.item[aria-pressed=true] .a{display:none}.item[aria-pressed=true] .b{display:inline}
+#head,#tools,#places{transition:opacity .35s,background .6s}#stage.rest :is(#head,#tools,#places,#hint){opacity:0;pointer-events:none;transition-duration:1.1s}#stage.rest #places button{pointer-events:none}
+.ic{position:relative;width:44px;height:44px;border-radius:9px;display:grid;place-items:center;transition:background .15s}.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.ic[aria-pressed=true]{background:var(--blue);color:#fff}.ic:active{transform:scale(.94)}
+.ic .b{display:none}.ic[aria-pressed=true] .a{display:none}.ic[aria-pressed=true] .b{display:inline}
+#tools:not(.heard) #b-sound{color:var(--accent)}
+@media(hover:hover){:is(.ic,.item):hover,#b-explore:not([aria-expanded=true]):hover{background:var(--hover)}.ic[aria-pressed=true]:hover{background:#0d3179}
+[data-tip]::after{content:attr(data-tip);position:absolute;z-index:3;white-space:nowrap;padding:5px 10px;border-radius:7px;background:#1c2340;color:#fff;font-size:14px;font-weight:500;line-height:1.3;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s .25s,visibility 0s .4s}[data-tip]:is(:hover,:focus-visible)::after{opacity:1;visibility:visible;transition-delay:.35s,.35s}
+#tools [data-tip]::after{top:calc(100% + 10px);right:0}#stage:has(#menu:not([hidden])) [data-tip]::after{display:none}#stage.dark [data-tip]::after{background:#f6eddc;color:#1c2340}}
+/* places, hung in the order of prayer flags */
+#places{position:absolute;left:50%;bottom:calc(var(--foot) + 14px);translate:-50% 0;display:flex;gap:7px;padding:10px 10px 0;max-width:calc(100% - 16px)}
+#places::before{content:"";position:absolute;left:-6vw;right:-6vw;top:9px;height:2px;background:#f7ecd6;box-shadow:0 1px 2px #1c234066}
+#places button{position:relative;width:94px;height:var(--hang);display:grid;place-content:center;justify-items:center;gap:3px;font-size:15px;font-weight:600;line-height:1.1;background:var(--c);color:var(--t);transform-origin:50% 0;transition:height .25s,filter .25s;animation:sway 4s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.7s);clip-path:polygon(0 0,100% 0,100% 100%,92% 96%,83% 100%,75% 96%,67% 100%,58% 96%,50% 100%,42% 96%,33% 100%,25% 96%,17% 100%,8% 96%,0 100%)}
+#places button[aria-current=true]{height:calc(var(--hang) + 18px);animation:none}#places button::after{content:"";position:absolute;left:50%;bottom:11px;width:0;height:4px;translate:-50% 0;border-radius:2px;background:currentColor;transition:width .25s}#places button[aria-current=true]::after{width:38px}#places button:focus-visible{outline-offset:-6px;outline-color:currentColor}
+#places:has([aria-current=true]) button:not([aria-current=true]){filter:brightness(.93)}@media(hover:hover){#places button:not([aria-current=true]):hover{height:calc(var(--hang) + 7px);filter:none}}
+#places svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@keyframes sway{from{rotate:-.9deg}to{rotate:.9deg}}
+#card-look{color:var(--accent)}#stage.dark #card-look{display:none}#card{position:absolute;left:var(--edge);bottom:var(--lift);width:min(340px,calc(100% - 100px));max-height:calc(100% - var(--lift) - 90px);overflow:auto;padding:16px 18px 8px}
+#card h2{font:700 27px/1.1 Mukta,"Noto Sans Devanagari",serif;padding-right:34px}#card-text{margin-bottom:6px}#card-ne{color:var(--accent);font-weight:600;font-size:17px;margin:1px 0 6px}.x{position:absolute;right:4px;top:4px}
+#card-look,#card-next{display:flex;align-items:center;gap:6px;min-height:44px;width:calc(100% + 20px);margin:0 -10px;padding:0 10px;border-radius:9px;font-weight:600;text-align:left}#card :is(#card-look,#card-next) svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:translate .2s}@media(hover:hover){#card-look:hover,#card-next:hover{background:var(--hover)}#card-next:hover svg{translate:3px 0}}
+ /* the guide: a drawer, one card, the tour's own bar */
+#tour{position:absolute;left:var(--edge);top:calc(clamp(12px,1.8vw,28px) + 58px);display:flex;gap:2px;padding:4px}#spot svg,#drawer svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#trip-n{display:inline-block;margin-left:7px;min-width:22px;padding:0 6px;border-radius:11px;background:var(--crimson);color:#fff;font-size:14px;line-height:22px;text-align:center}
+#b-tour{display:flex;align-items:center;gap:12px;margin:12px 14px 0;min-height:56px;padding:0 14px;border-radius:10px;background:var(--blue);color:#fff;font-weight:600;text-align:left;line-height:1.25}#b-tour small{display:block;font-weight:500;opacity:.9}@media(hover:hover){#b-tour:hover{background:#0d3179}}
+#tour{align-items:center;padding-left:16px}#tour p{display:grid;width:190px;line-height:1.2}#tour small{font-size:13px;color:var(--accent);font-weight:600}#tour b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tour .ic:disabled{opacity:.35;cursor:default}
+#drawer,#spot{position:absolute;left:var(--edge);bottom:var(--lift);width:min(380px,calc(100% - 100px));display:flex;flex-direction:column}#drawer{top:calc(clamp(12px,1.8vw,28px) + 62px)}#spot{max-height:calc(100% - var(--lift) - clamp(12px,1.8vw,28px) - 124px)}#spot.in{animation:rise .28s ease-out}@keyframes rise{from{opacity:0;translate:0 14px}}
+#spot-back{display:flex;align-items:center;gap:4px;align-self:flex-start;min-height:44px;margin:4px 0 -12px 8px;padding:0 14px 0 6px;border-radius:9px;font-weight:600;color:var(--accent)}@media(hover:hover){#spot-back:hover{background:var(--hover)}}#spot-body{overflow:auto;overscroll-behavior:contain;padding:14px 18px 4px;display:grid;gap:9px;align-content:start;font-size:15.5px;line-height:1.42}#spot h2{font:700 25px/1.12 Mukta,"Noto Sans Devanagari",sans-serif;padding-right:30px;outline:0}#spot .kind{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;padding-right:34px;font-size:14px;font-weight:700}#spot .kind::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--k)}#spot .kind span{font-weight:500;opacity:.8}
+#spot .local{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;margin-top:-6px}#spot .local span[lang]{color:var(--accent);font-weight:600;font-size:17px}#spot .local i{font-style:normal;opacity:.8}#spot .ear{display:inline-flex;align-items:center;gap:5px;min-height:34px;margin-left:auto;padding:0 11px 0 8px;border:1px solid var(--line);border-radius:17px;font-weight:600;font-size:14px}#spot .ear span{color:inherit;font-size:14px}
+#spot .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:0;padding:10px 0;border-block:1px solid var(--line)}#spot .facts div{display:grid;grid-template-columns:20px 1fr;grid-template-rows:auto 1fr;align-content:start;gap:0 8px;font-size:14px;line-height:1.3}#spot .facts svg{grid-row:1/3;color:var(--accent)}#spot dt{opacity:.75}#spot dd{margin:0;font-weight:600}#spot :is(.tip,.fact) b{display:block}#spot .tip{padding:9px 12px;border-radius:9px;background:var(--hover)}#spot.brief :is(.facts,.fact,.tip,.ear),#spot.brief #spot-do :is(.main,:nth-child(3)),#stage:has(#tour:not([hidden])) #places{display:none}#stage:has(#tour:not([hidden])){--lift:calc(var(--foot) + 34px)}
+#spot-do{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 12px 12px}#spot-do>*{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 8px;border-radius:9px;border:1px solid var(--line);color:inherit;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}#spot-do .main,.wide.main,#postcard-save{background:var(--blue);border-color:var(--blue);color:#fff}#spot-do [aria-pressed=true]{color:var(--accent);border-color:currentColor}
+#tabs{display:flex;gap:2px;padding:6px 54px 0 8px;border-bottom:1px solid var(--line)}#tabs button{min-height:44px;padding:0 11px;font-weight:600;border-bottom:3px solid transparent;opacity:.8}#tabs [aria-selected=true]{border-color:var(--accent);opacity:1}#drawer-x{position:absolute;right:5px;top:5px}
+#drawer-body{flex:1;overflow:auto;overscroll-behavior:contain;padding:12px 16px 18px;outline:0;font-size:15.5px}#drawer h3{margin:16px 0 4px;font-size:16px}#drawer h3:first-child{margin-top:0}#drawer ul{list-style:none;margin:0;padding:0}.rows li{display:flex;align-items:center}.rows .go{flex:1;position:relative;display:grid;min-height:48px;align-content:center;padding:5px 8px 5px 26px;border-radius:9px;text-align:left;line-height:1.25}.rows .go::before{content:"";position:absolute;left:8px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--k)}.rows b{font-weight:600}.rows small{font-size:13.5px;opacity:.8}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:18px;font-size:14px;font-weight:600}.chips [style]:not([style=""])::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--k);box-shadow:0 0 0 1.5px #fff}.chips [aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+#drawer .pins{display:flex;align-items:center;gap:9px;min-height:44px;margin:6px 0 2px;cursor:pointer}#drawer .pins input{width:19px;height:19px;accent-color:var(--blue)}#drawer .note{margin-top:14px;font-size:14px;opacity:.8}#drawer .none{padding:6px 0 12px}.roads li{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:8px 0;border-bottom:1px solid var(--line);line-height:1.3;font-size:14.5px}.roads b{font-weight:600}.roads span:last-child{grid-column:1/3;opacity:.85}.two{display:flex;gap:8px;margin-top:16px}.wide{flex:1;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:9px;font-weight:600}.off{position:fixed;left:-99px;top:0;width:9px}
+@media(hover:hover){.rows .go:hover,.chips button:not([aria-pressed=true]):hover,#spot-do>:not(.main):hover,.wide:not(.main):hover,#spot .ear:hover{background:var(--hover)}#spot-do .main:hover,.wide.main:hover,#postcard-save:hover{background:#0d3179}}
+#postcard{width:min(900px,calc(100vw - 24px),calc((100dvh - 110px)*1.5));padding:0;border:0;border-radius:14px;background:var(--panel);color:var(--text);box-shadow:0 16px 60px #0007;overflow:hidden}#postcard::backdrop{background:#0d1430a6}#postcard img{display:block;width:100%;aspect-ratio:3/2}#postcard .x{background:var(--panel);right:8px;top:8px}#postcard div{display:flex;justify-content:flex-end;gap:8px;padding:12px}#postcard div button{min-height:44px;padding:0 20px;border:1px solid var(--line);border-radius:9px;font-weight:600}
+/* small notes over the picture get their own ground, so they read against snow, forest and night alike */
+#hint,#mark{font-size:14px;color:#fff;background:#1c2340b8;border-radius:8px}#hint{position:absolute;left:50%;bottom:calc(var(--lift) + 6px);translate:-50% 0;padding:6px 14px;white-space:nowrap;pointer-events:none;transition:opacity .5s}#hint.off{opacity:0}
+#mark{position:absolute;left:var(--edge);bottom:16px;padding:4px 8px;min-height:28px;margin-left:-8px;white-space:nowrap;background:none;text-shadow:0 1px 2px #0d1430,0 0 8px #0d1430b0}@media(hover:hover){#mark:hover{background:#1c2340;text-decoration:underline;text-underline-offset:3px}}
+#say,#again{position:absolute;left:50%;top:96px;max-width:calc(100% - 24px);translate:-50% 0;background:#1c2340;color:#fff;border-radius:10px;padding:9px 16px;box-shadow:0 0 0 1px #ffffff2e,0 4px 18px #0005}#say{display:flex;align-items:center;gap:12px}#say button{flex:none;min-height:36px;margin:-3px -9px -3px 0;padding:0 14px;border-radius:7px;background:#fffaf0;color:#1c2340;font-weight:600}
+/* about: how to use it, who made it, what it is made from */
+#about{width:min(620px,calc(100vw - 24px));max-height:min(760px,calc(100dvh - 24px));padding:0;border:0;border-radius:14px;background:var(--panel);color:var(--text);box-shadow:0 16px 60px #0007;overflow:hidden}#about[open]{display:flex;flex-direction:column}#about::backdrop{background:#0d1430a6}
+#about header{position:relative;padding:20px 60px 14px 24px;border-bottom:1px solid var(--line)}#about h2{font:700 30px/1.1 Mukta,"Noto Sans Devanagari",serif}#about header p{margin-top:4px}#about .x{right:10px;top:12px}
+#about-body{outline:0;overflow:auto;padding:4px 24px 20px;overscroll-behavior:contain}#about h3{font-size:17px;line-height:1.3;margin:18px 0 6px}#about dl{display:grid;grid-template-columns:auto 1fr;gap:5px 18px;margin:0}#about dt{font-weight:600}#about dd{margin:0}#about-body p+p{margin-top:8px}#about footer{padding:14px 24px;border-top:1px solid var(--line);font-weight:600}
+kbd{display:inline-block;min-width:24px;padding:0 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;font:inherit;font-size:14px;text-align:center}@media(pointer:coarse){#about .keys,.item kbd{display:none}}
+@media(max-width:1180px){#mark{left:50%;translate:-50% 0;bottom:6px;font-size:13px;padding:2px 12px;min-height:26px}#stage{--foot:22px}}
+@media(max-width:820px){#places{width:100%;max-width:none;gap:4px;padding-inline:6px}#stage{--hang:74px;--lift:calc(var(--foot) + var(--hang) + 36px)}#places button{width:auto;flex:1 1 0;font-size:14px}#places button[aria-current=true]{height:calc(var(--hang) + 11px)}#places svg{width:25px;height:25px}}
+@media(max-width:600px){#stage{--edge:10px}#tour p{width:calc(100vw - 222px)}#drawer,#spot{left:0;right:0;bottom:0;width:auto;z-index:4;border-radius:14px 14px 0 0;padding-bottom:env(safe-area-inset-bottom)}#drawer{top:auto;height:72%}#spot{max-height:58%}#spot.brief{max-height:44%}#spot h2{font-size:23px}@keyframes rise{from{translate:0 40%}}#head{gap:9px;padding-right:70px}#brand span{font-size:23px;line-height:38px}#head svg{height:31px}
+#b-explore{width:44px;padding:0;justify-content:center}#b-explore span,.item kbd{display:none}#b-full{display:none}
+#places{gap:3px;padding-inline:4px}#places button{font-size:12px;animation:none}#card{width:auto;right:var(--edge);padding:13px 15px 10px;font-size:15px}#card h2{font-size:24px}#say,#again{top:74px;width:max-content}#about header{padding:16px 56px 12px 18px}#about-body{padding:2px 18px 16px}#about footer{padding:12px 18px}}
+@media(max-width:374px){#head{padding-left:10px;gap:7px}#brand span{font-size:19px}#places button{font-size:11px;letter-spacing:-.02em}#places svg{width:22px;height:22px}}
+/* a phone on its side: little height, so the flags become a low row */
+@media(max-height:480px){.item{min-height:38px}#zoom{margin-top:2px;padding-top:2px}#menu{top:66px;max-height:calc(100% - 72px)}#tour{left:calc(var(--edge) + 176px);top:12px}#b-tour{min-height:46px;margin-top:8px}#tour p{width:112px}#t-prev{display:none}#drawer,#spot{left:var(--edge);right:auto;bottom:6px;width:min(400px,54%);z-index:4;border-radius:12px}#drawer{top:64px;height:auto}#spot,#spot.brief{max-height:calc(100% - 72px)}#stage{--hang:44px;--lift:calc(var(--foot) + var(--hang) + 26px)}#places button{display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;padding-bottom:4px}#places button svg{width:20px;height:20px}#places button[aria-current=true]{height:calc(var(--hang) + 8px)}#places button::after{bottom:7px;height:3px}#brand span{font-size:24px}#head svg{height:31px}#card{max-height:calc(100% - var(--lift) - 62px);padding:11px 15px 8px;font-size:15px;line-height:1.35}#card h2{font-size:22px}#say,#again{top:66px}#card-look,#card-next{display:inline-flex;vertical-align:top;width:auto;margin:0 6px 0 -10px}}
+@media(max-height:480px) and (max-width:800px){#tour{left:var(--edge);top:60px}}
+</style>
+<main id="stage">
+  <canvas id="scene" tabindex="0" aria-label="Miniature Nepal in 3D. Arrow keys turn it, plus and minus zoom."></canvas>
+  <h1 class="sr-only">Pocket Nepal — Interactive 3D Miniature Nepal Map &amp; Tour</h1>
+  <header id="head"><button id="brand" type="button" aria-label="Pocket Nepal, back to the whole island"><svg viewBox="0 0 38 48" aria-hidden="true"><path d="M2.5 2.5 35 23H17L35 45.5H2.5Z" fill="#dc143c" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"/><path d="M6.4 13.6a5.2 5.2 0 0 0 10.4 0 7.2 7.2 0 0 1-10.4 0Z" fill="#fff"/><circle cx="11.6" cy="34.5" r="4.6" fill="#fff"/></svg><span>Pocket Nepal</span></button></header>
+  <div id="tour" class="panel" role="group" aria-label="Guided tour" hidden><p role="status"><small id="t-n"></small><b id="t-name"></b></p><button class="ic" id="t-prev" type="button" aria-label="Stop before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="ic" id="t-hold" type="button" aria-pressed="false" aria-label="Pause the tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M9 6v12M15 6v12"/><path class="b" d="m8 5.5 10 6.5-10 6.5Z"/></svg></button><button class="ic" id="t-next" type="button" aria-label="Next stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button class="ic" id="t-end" type="button" aria-label="End the tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <aside id="drawer" class="panel" aria-label="Travel guide" hidden><div id="tabs" role="tablist" aria-label="Travel guide"><button id="tab-places" type="button" role="tab" data-tab="places" aria-controls="drawer-body">Places</button><button id="tab-travel" type="button" role="tab" data-tab="travel" aria-controls="drawer-body">Travel hints</button><button id="tab-trip" type="button" role="tab" data-tab="trip" aria-controls="drawer-body" hidden>My trip<b id="trip-n"></b></button></div><button class="ic" id="drawer-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><button id="b-tour" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18c0-6 14-4 14-10a3 3 0 0 0-6 0c0 2.5 3 5 3 5M5 18a2 2 0 1 0 .01 0"/></svg><span>Take the guided tour<small>Twelve stops with a narrator, about five minutes</small></span></button><div id="drawer-body" role="tabpanel" tabindex="-1"></div></aside>
+  <section id="spot" class="panel" role="region" aria-labelledby="spot-t" hidden><button id="spot-back" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>All places</button><button class="ic x" id="spot-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div id="spot-body"></div><div id="spot-do"></div></section>
+  <div id="tools" class="panel" role="group" aria-label="Explore, sound and menu">
+    <button id="b-explore" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Explore" data-tip="Places, tour and travel hints (E)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM15.5 8.5l-2 5-5 2 2-5Z"/></svg><span>Explore</span></button>
+    <button class="ic" id="b-sound" type="button" aria-pressed="false" aria-label="Turn sound on" data-tip="Turn sound on (M)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path class="a" d="m16 9.5 5 5m0-5-5 5"/><path class="b" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button>
+    <button class="ic" id="b-more" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu" data-tip="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7.5h14M5 12h14M5 16.5h14"/></svg></button>
+  </div>
+  <div id="menu" class="panel" role="group" aria-label="Menu" hidden>
+    <button class="item" id="home" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5M6.5 10v9h11v-9M10.5 19v-5h3v5"/></svg><span>Whole island</span><kbd>1</kbd></button>
+    <button class="item" id="b-night" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path class="a" d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10Z"/><path class="b" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0-5v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/></svg><span>Switch to night</span><kbd>N</kbd></button>
+    <button class="item" id="b-pause" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path class="a" d="M9 6v12M15 6v12"/><path class="b" d="m8 5.5 10 6.5-10 6.5Z"/></svg><span>Pause</span><kbd>Space</kbd></button>
+    <button class="item" id="b-photo" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4Z"/><circle cx="12" cy="13" r="3.3"/></svg><span>Save a 4K picture</span><kbd>P</kbd></button>
+    <button class="item" id="b-full" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg><span>Full screen</span><kbd>F</kbd></button>
+    <button class="item" id="b-hide" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M9.5 6.3A9.5 9.5 0 0 1 12 6c5 0 8 4 9 6a14 14 0 0 1-2.6 3.3M6.200 8A14 14 0 0 0 3 12c1 2 4 6 9 6a9 9 0 0 0 3.5-.7"/></svg><span>Hide all menus</span><kbd>H</kbd></button>
+    <button class="item" id="b-about" type="button" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5m0-8.2v.1"/></svg><span>Controls and credits</span><kbd>I</kbd></button>
+    <div id="zoom" role="group" aria-label="Zoom"><span>Zoom</span><button class="ic" id="out" type="button" aria-label="Zoom out"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="ic" id="in" type="button" aria-label="Zoom in"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+  </div>
+  <section id="card" class="panel" aria-live="polite" hidden><button class="ic x" id="card-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><h2 id="card-name"></h2><p id="card-ne" lang="ne"></p><p id="card-text"></p><button id="card-look" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 18.5 8.5 12 17 5.5 8.5ZM12 2v15M5.5 8.5h13M12 17c-2 2 2 2.5 0 5"/></svg><span></span></button><button id="card-next" type="button"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button></section>
+  <p id="hint"></p><p id="again" role="status" hidden>Bringing the view back</p><div id="say" role="status" hidden></div>
+  <button id="mark" type="button" aria-haspopup="dialog">© 2026 Puskal Kafle</button>
+  <dialog id="about" aria-labelledby="about-t">
+    <header><h2 id="about-t">Pocket Nepal</h2><p>A miniature Nepal on one floating island. Places are arranged to fit, not to scale.</p><button class="ic x" id="about-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+    <div id="about-body" tabindex="-1" autofocus>
+      <h3>Getting around</h3>
+      <dl><dt>Turn</dt><dd>Drag</dd><dt>Move across</dt><dd>Drag with two fingers, or with the right mouse button</dd><dt>Zoom</dt><dd>Pinch or scroll</dd><dt>Fly closer</dt><dd>Double-click a spot</dd><dt>Learn more</dt><dd>Tap a pin, or the thing itself</dd><dt>Clear view</dt><dd>Menus fade when you only watch. Move or tap to bring them back</dd></dl>
+      <div class="keys"><h3>Keyboard</h3><dl><dt><kbd>1</kbd> to <kbd>7</kbd></dt><dd>Go to a place</dd><dt><kbd>M</kbd> <kbd>N</kbd></dt><dd>Sound, day and night</dd><dt><kbd>Space</kbd></dt><dd>Pause or play</dd><dt><kbd>P</kbd> <kbd>F</kbd></dt><dd>Save a picture, full screen</dd><dt><kbd>T</kbd> <kbd>E</kbd> <kbd>J</kbd></dt><dd>Guided tour, all places, my trip</dd><dt><kbd>H</kbd></dt><dd>Hide or show all menus</dd><dt><kbd>Esc</kbd></dt><dd>Close the card or end the tour</dd><dt>Arrow keys</dt><dd>Turn the island, once it is selected</dd></dl></div>
+      <h3>Travel cards</h3><p>Facts were checked in December 2026 against UNESCO, the Nepal Tourism Board, Nepali newspapers and others. Fees, roads and flights change, so ask again before you go. Your trip list stays in your browser.</p>
+      <h3>Sound</h3><p>Public-domain field recordings from radio aporee on the Internet Archive.</p>
+      <p>Recorded in Nepal: women singing at Pashupatinath by joaquim.cauqueraumont, Ghandruk by matherinep, Phewa Lake by Rory Smith. Recorded in India: temple puja and courtyard in Puducherry, conch at Varanasi and Spituk monastery in Ladakh, all by JF Cavro.</p>
+      <p>Other nature sounds by soundmaps.corfu (pigeons), Gerrit Kalsbeek, WISEA, Miloš Vojtěchovský, Carlos Santos, Maciej Janasik and Prabuddha Mukhopadhyay. The flute phrase was made for this page.</p><p>The narrator is a synthetic voice, made with Kokoro (Apache 2.0). The words were written for this page.</p>
+      <h3>Land and materials</h3><p>Peaks produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under Copernicus by the European Union and ESA; all rights reserved. Tree scans and material photos from Poly Haven (CC0). Drawn with three.js.</p>
+    </div>
+    <footer>© 2026 Puskal Kafle · <a href="/work/pocket-nepal" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px">About this project</a> · <a href="/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Portfolio</a></footer>
+  </dialog>
+  <dialog id="postcard" aria-label="Your postcard"><button class="ic x" id="postcard-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><img id="postcard-img" alt=""><div><button id="postcard-save" type="button">Save picture</button><button id="postcard-share" type="button" hidden>Share</button></div></dialog>
+  <nav id="places" aria-label="Places">
+    <button type="button" data-id="overview" aria-current="true" style="--c:#1f5fbf;--t:#fff;--i:0"><svg viewBox="0 0 24 24"><path d="M3 12c4-3 14-3 18 0-2 5-5 8-9 9-4-1-7-4-9-9Zm3-1.8L10 4l3 4 2-2 3 4"/></svg>Island</button>
+    <button type="button" data-id="square" style="--c:#fbf6ea;--t:#1c2340;--i:1"><svg viewBox="0 0 24 24"><path d="M12 2v2M3 20h18M4 11.5h16L16 8H8ZM7.5 8h9L14 4.5h-4ZM6.5 11.5V20m11-8.5V20M10.5 20v-4.5h3V20"/></svg>Square</button>
+    <button type="button" data-id="stupa" style="--c:#c9233f;--t:#fff;--i:2"><svg viewBox="0 0 24 24"><path d="M12 2v3m-1.5 4L12 5l1.5 4M9.5 9h5v3.5h-5ZM4 19a8 6.5 0 0 1 16 0ZM2.5 21.5h19"/></svg>Stupa</button>
+    <button type="button" data-id="hills" style="--c:#1f8a4c;--t:#fff;--i:3"><svg viewBox="0 0 24 24"><path d="m4 11 8-6 8 6M6 10v5h12v-5M2 18c4-2 7 1.5 10 0s6-1.5 10 0M2 21.5c4-2 7 1.5 10 0s6-1.5 10 0M10.5 15v-3h3v3"/></svg>Hills</button>
+    <button type="button" data-id="lake" style="--c:#f5c02c;--t:#1c2340;--i:4"><svg viewBox="0 0 24 24"><path d="M3 13c3 1.5 15 1.5 18 0-1 3-3 4.5-5 4.5H8C6 17.5 4 16 3 13Zm9 0V8m0 0a1.6 1.6 0 1 0 0-3.2A1.6 1.6 0 0 0 12 8Zm4-3-3 9M2 21c3-1.5 5 1 8 0s5-1 8 0 3 .5 4 0"/></svg>Lake</button>
+    <button type="button" data-id="jungle" style="--c:#1f5fbf;--t:#fff;--i:5"><svg viewBox="0 0 24 24"><path d="M3 17v-4c0-3 2.5-4.5 6-4.5 3 0 4 1 6.5 1L17 7l1 3 3 3.5V16h-3l-2-1.5V18h-2.5v-2.5H8V18H5v-3m15.5-2 1.5-3.5"/></svg>Chitwan</button>
+    <button type="button" data-id="everest" style="--c:#fbf6ea;--t:#1c2340;--i:6"><svg viewBox="0 0 24 24"><path d="M2 20 10.5 4.5 14 11l2-2.5L22 20ZM7.5 10l2.5 1.5L12.5 9"/></svg>Everest</button>
+  </nav>
+</main>
+<style>
+#load{position:fixed;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;gap:26px;background:linear-gradient(#2f7fc0,#a5d4ea 58%,#fbe6c0);color:#fff;transition:opacity .8s;overflow:hidden}
+#load.gone{opacity:0;pointer-events:none}#load>svg.hills{position:absolute;left:0;bottom:0;width:100%;height:56%}#load h2{position:relative;font:700 clamp(44px,8vw,104px)/1 Mukta,"Noto Sans Devanagari",serif;text-shadow:0 3px 0 #123f8f55}
+#trip{--p:0;position:relative;width:min(640px,86vw);height:70px}#trip::before{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;border-radius:4px;background:#ffffff8c}#trip::after{content:"";position:absolute;left:0;bottom:0;height:7px;border-radius:4px;width:calc(var(--p)*100%);background:var(--crimson);transition:width .3s}
+#trip svg{position:absolute;bottom:5px;width:118px;left:calc((100% - 118px)*var(--p));transition:left .3s}#load p{position:relative;display:flex;justify-content:space-between;width:min(640px,86vw);font-size:18px;font-weight:600;color:#14243f;margin-top:-12px}#load.failed #trip,#load.failed #load-n{display:none}#load.failed p{background:var(--paper);padding:16px;border-radius:12px}
+</style>
+<section id="load" aria-label="Loading">
+  <svg class="hills" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 120 120 210 180 330 60 400 140 470 105 600 20 640 74 668 52 790 190 880 100 980 176 1080 90 1200 190V420H0Z" fill="#f4f9fd"/><path d="M0 250 160 190 300 230 470 160 640 220 820 180 1000 240 1200 200V420H0Z" fill="#7fb0a2"/><path d="M0 320C200 250 380 300 600 280s420-40 600 20v120H0Z" fill="#4b8f56"/><path d="M0 372c240-40 420 10 640-6s400-20 560 10v44H0Z" fill="#2f6f42"/></svg>
+  <h2>Pocket Nepal</h2>
+  <div id="trip" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg viewBox="0 0 118 62" aria-hidden="true"><path d="M4 12h70v36H4z" fill="#d8402a"/><path d="M4 12h70v7H4z" fill="#f5c02c"/><path d="M2 8q36-9 74 0v4H2z" fill="#1f5fbf"/><g fill="#fbf6ea"><circle cx="16" cy="33" r="8"/><circle cx="39" cy="33" r="8"/><circle cx="62" cy="33" r="8"/></g><g fill="#1f8a4c"><circle cx="16" cy="33" r="4.5"/><circle cx="62" cy="33" r="4.5"/></g><circle cx="39" cy="33" r="4.5" fill="#1f5fbf"/><path d="M76 14h22q6 0 9 12l2 12v10H76z" fill="#f5c02c"/><path d="M81 19h15q4 0 6 10H81z" fill="#1c3346"/><path d="M76 9h24v5H76zM100 44h12v4h-12z" fill="#c9233f"/><path d="M2 48h110v4H2z" fill="#1c2340"/><g fill="#1c2340" stroke="#f5c02c" stroke-width="2.5"><circle cx="20" cy="53" r="7"/><circle cx="37" cy="53" r="7"/><circle cx="93" cy="53" r="7"/></g></svg></div>
+  <p role="status"><span id="load-text">Packing for the road</span><span id="load-n">0%</span></p>
+</section>
+<noscript>
+  <section style="position:fixed;inset:0;z-index:9;overflow:auto;padding:32px;background:#fffaf0;color:#1c2340;font-family:system-ui,sans-serif;line-height:1.6">
+    <h1>Pocket Nepal — Interactive 3D Miniature Nepal</h1>
+    <p>Pocket Nepal is an interactive 3D miniature floating island created by Puskal Kafle using Three.js and WebGL2. Please enable JavaScript and WebGL2 to explore it in 3D.</p>
+    <p>Featured places include Mount Everest, Lukla Airport, Boudhanath Stupa, Pashupatinath Temple, Nyatapola Temple, Kathmandu Durbar Square, Kumari Ghar, Phewa Lake, World Peace Pagoda, Chitwan National Park, Lumbini, Janaki Mandir, Ilam Tea Gardens, and Upper Mustang.</p>
+    <p><a href="/work/pocket-nepal">Read the full Pocket Nepal guide &amp; project story</a> · <a href="/">Back to Puskal Kafle's portfolio</a></p>
+  </section>
+</noscript>
+<script type="importmap">{"imports":{"three":"/pocket-nepal/js/three.module.min.js"}}</script>
+<script type="module" src="/pocket-nepal/js/main.js"></script>
+</body>
+</html>

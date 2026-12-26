@@ -40,8 +40,9 @@ Profile: https://www.framer.com/@puskal-kafle/
 - SaaS ROI Calculator
 - Visionary Video Hero
 
-## Case studies
+## Case studies & interactive projects
 
+- [Pocket Nepal — Interactive 3D Miniature Nepal](https://puskalkafle.com.np/pocket-nepal) ([Project guide & FAQ](https://puskalkafle.com.np/work/pocket-nepal)): a free browser-based 3D miniature Nepal floating island built with TypeScript, Three.js and WebGL2. Features real Himalayan peak shapes (Copernicus WorldDEM-30), Poly Haven CC0 scans, day/night lighting, real field recordings from Nepal, 50 interactive landmark/wildlife/culture travel cards (Mount Everest, Lukla Airport, Boudhanath Stupa, Pashupatinath Temple, Durbar Square, Phewa Lake, Chitwan National Park, Lumbini, Janaki Mandir), a 12-stop narrated tour, local trip list and 4K postcards.
 - [Nepal Tourism Board Website Redesign](https://puskalkafle.com.np/work/ntb): 8-week UX project — traveler research (58% felt travel information was scattered), journey mapping, restructured information architecture and a redesigned, mobile-friendly UI for Nepal's official tourism platform.
 - [Cryptocurrency App Concept](https://puskalkafle.com.np/work/crypto): dark-themed mobile app concept — market lists, portfolio risk scoring and trading screens, designed and prototyped in Figma.
 - [ProductImageUpscale AI — Founder Case Study](https://puskalkafle.com.np/work/piu): how the AI upscaler was designed, built and shipped solo across web, Shopify and WordPress.
