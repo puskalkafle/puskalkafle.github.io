@@ -63,7 +63,19 @@ async function heights(buf) {
 /** Outline of the island: an ellipse with a hand-broken edge. */
 export function rim(a) { return 1 - 0.018 + 0.022 * Math.sin(a * 5 + 1.3) + 0.014 * Math.sin(a * 11 + 0.4) + 0.008 * Math.sin(a * 23 + 2) + 0.004 * Math.sin(a * 57); }
 export const inside = (x, z, pad = 0) => { const a = Math.atan2(z / B, x / A); return Math.hypot(x / A, z / B) < rim(a) - pad / B; };
+/** The triangles of a mesh that stay when the given runs, [first, how many], have been rebuilt elsewhere. */
+function without(x, runs) {
+    const out = new x.constructor(x.length - runs.reduce((n, r) => n + r[1] * 3, 0));
+    let from = 0, o = 0;
+    for (const [a, n] of [...runs, [x.length / 3, 0]]) {
+        out.set(x.subarray(from, a * 3), o);
+        o += a * 3 - from;
+        from = (a + n) * 3;
+    }
+    return out;
+}
 export class Island {
+    stone;
     H;
     layout;
     group = new THREE.Group();
@@ -73,7 +85,7 @@ export class Island {
         return (d[k] * (1 - a) + d[k + 1] * a) * (1 - b) + (d[k + w] * (1 - a) + d[k + w + 1] * a) * b;
     }
     slope(x, z) { const e = 0.35; return Math.hypot(this.y(x + e, z) - this.y(x - e, z), this.y(x, z + e) - this.y(x, z - e)) / (2 * e); }
-    build(world) { this.textures(); this.top(); this.cut(); this.water(); this.town(world); this.clouds(); this.sky(); }
+    build(world, more) { this.textures(); this.top(); this.cut(); this.water(); this.town(world, more.head.cut); this.town(more); this.clouds(); this.sky(); }
     textures() {
         const R = rng(3), n = 256, px = new Uint8Array(n * n * 4), f = new Float32Array(n * n);
         for (let c = 8; c <= 128; c *= 2) {
@@ -325,22 +337,26 @@ export class Island {
       }` })), 3);
     }
     /** Buildings, stones and everything else that stands still. */
-    town({ head, data }) {
-        const m = built(true);
-        for (const q of head.meshes) {
+    town({ head, data }, cut = []) {
+        const m = this.stone ??= built(true);
+        for (const [i, q] of head.meshes.entries()) {
             const g = new THREE.BufferGeometry(), at = (a, k, n = false) => new THREE.BufferAttribute(a, k, n);
             g.setAttribute('position', at(new Uint16Array(data, q.p, q.v * 4), 4));
             g.setAttribute('normal', at(new Int8Array(data, q.n, q.v * 4), 4, true));
             g.setAttribute('tint', at(new Uint8Array(data, q.c, q.v * 4), 4));
             g.setAttribute('uv', at(new Int16Array(data, q.u, q.v * 2), 2));
             g.setAttribute('lit', at(new Uint8Array(data, q.l, q.v * 4), 4, true));
-            g.setIndex(at(q.b ? new Uint32Array(data, q.x, q.i) : new Uint16Array(data, q.x, q.i), 1));
-            const s = (v, k) => (v - head.lo[k]) / head.st;
+            let x = q.b ? new Uint32Array(data, q.x, q.i) : new Uint16Array(data, q.x, q.i);
+            for (const c of cut)
+                if (c.mesh === i)
+                    x = without(x, c.runs);
+            g.setIndex(at(x, 1));
+            const lo = q.from ?? head.lo, st = q.st ?? head.st, s = (v, k) => (v - lo[k]) / st;
             g.boundingBox = new THREE.Box3(new THREE.Vector3(...q.lo.map(s)), new THREE.Vector3(...q.hi.map(s)));
             g.boundingSphere = g.boundingBox.getBoundingSphere(new THREE.Sphere());
             const o = new THREE.Mesh(g, m);
-            o.position.set(...head.lo);
-            o.scale.setScalar(head.st);
+            o.position.set(...lo);
+            o.scale.setScalar(st);
             this.add(o);
         }
     }
@@ -401,11 +417,11 @@ export class Island {
     }
 }
 /** Giant honey bees: tight about the combs, loose about the hunter, gone after dark. */
-const swarm = (n) => {
-    const R = rng(57), a = [], b = [], C = [HONEY.comb, HONEY.comb, [20.52, 8.3, 3.5], [18.12, 8.3, 3.5], [HONEY.top[0] + 0.1, HONEY.top[1] - 1.7, HONEY.top[2]]];
+export const swarm = (n, around, big = 0.0055) => {
+    const R = rng(57), a = [], b = [], C = around ?? [HONEY.comb, HONEY.comb, [20.52, 8.3, 3.5], [18.12, 8.3, 3.5], [HONEY.top[0] + 0.1, HONEY.top[1] - 1.7, HONEY.top[2]]];
     for (let i = 0; i < n; i++) {
-        const c = C[i % 5];
-        a.push(c[0] + (R() - 0.5) * 0.5, c[1] - 0.25 + (R() - 0.5) * 0.5, c[2] + 0.35 + R() * 0.3, 0.0055 + R() * 0.0035);
+        const c = C[i % C.length];
+        a.push(c[0] + (R() - 0.5) * 0.5, c[1] - 0.25 + (R() - 0.5) * 0.5, c[2] + 0.35 + R() * 0.3, big + R() * 0.0035);
         b.push(R() * 6.283, 0.18 + R() ** 2 * 0.95, 0.7 + R() * 1.5, R());
     }
     const g = new THREE.InstancedBufferGeometry();

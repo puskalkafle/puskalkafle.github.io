@@ -1,13 +1,13 @@
 const S = (id, cat, zone, x, z, up, r, see, o = {}) => ({ id, cat, zone, x, z, up, r, see, ...o });
 export const SPOTS = [
-    S('pashupati', 'heritage', 'square', -1.2, 16.4, 7.4, 2.9, [18, 60, 16], { far: 1 }), S('nyatapola', 'heritage', 'square', -13.3, 15.1, 8.9, 2.4, [28, 14, 14], { far: 1 }), S('kumari', 'heritage', 'square', -3.8, 22.45, 2.9, 1.2, [5.6, -74, 27]), S('window', 'heritage', 'square', -16.25, 10.0, 3.5, 0.95, [4.8, -24, 14]),
+    S('pashupati', 'heritage', 'square', -1.2, 16.4, 7.4, 2.9, [18, 60, 16], { far: 1 }), S('nyatapola', 'heritage', 'square', -13.3, 15.1, 8.9, 2.4, [28, 14, 14], { far: 1 }), S('krishna', 'heritage', 'square', -9.6, 21.6, 5.0, 1.75, [12.5, 40, 15], { far: 1 }), S('lakhe', 'heritage', 'square', -8.2, 17.9, 1.25, 1.1, [5, 26, 14]), S('kumari', 'heritage', 'square', -3.8, 22.45, 2.9, 1.2, [5.6, -74, 27]), S('window', 'heritage', 'square', -16.25, 10.0, 3.5, 0.95, [4.8, -24, 14]),
     S('chariot', 'heritage', 'square', -26.4, 27.2, 5.6, 1.5, [11.5, 84, 12]), S('dharahara', 'heritage', 'square', 7.3, 16.3, 8.6, 1.3, [19, 18, 12]), S('flag', 'heritage', 'square', -8.4, 26.4, 7.9, 0.9, [13, 4, 6]),
     S('momo', 'craft', 'square', -15.3, 26.1, 1.7, 0.75, [6.4, 14, 17]), S('chiya', 'craft', 'square', -10.5, 25.0, 1.7, 0.75, [6.6, 4, 20]), S('music', 'craft', 'square', -7.7, 23.5, 1.0, 0.65, [5.6, 6, 18]),
     S('stupa', 'heritage', 'stupa', -37, 19, 10.4, 4.6, [30, -14, 19], { far: 1 }), S('dhara', 'heritage', 'stupa', -44.5, 27.4, 1.1, 1.3, [8.2, -4, 36]), S('wheels', 'heritage', 'stupa', -41.0, 29.0, 1.4, 1.3, [7.6, 12, 14]),
     S('tharu', 'people', 'jungle', -22.8, 36.4, 2.3, 1.7, [9.5, 9, 14]), S('lumbini', 'heritage', 'jungle', -34.6, 30.9, 2.2, 2.0, [13.5, -10, 25], { far: 1 }), S('janakpur', 'heritage', 'jungle', 15.2, 36.3, 5.3, 3.0, [17, 16, 19], { far: 1 }),
     S('madhesi', 'people', 'jungle', 13.75, 39.0, 0.95, 0.6, [4.8, -6, 12]), S('newar', 'people', 'square', -11.75, 21.65, 0.95, 0.6, [4.3, 14, 27]), S('bahun', 'people', 'hills', -31.95, -3.5, 0.95, 0.65, [5.6, 10, 16]), S('sherpa', 'people', 'everest', 11.15, -15.25, 0.95, 0.6, [5.0, -52, 17]),
     S('rhino', 'wildlife', 'jungle', -6.4, 33.9, 1.7, 2.2, [10, 6, 15], { far: 1 }), S('tiger', 'wildlife', 'jungle', 2.6, 36.5, 1.0, 0.9, [5.2, -20, 22]), S('peacock', 'wildlife', 'jungle', -1.9, 32.8, 1.0, 0.75, [5.4, 26, 15]), S('dunga', 'wildlife', 'jungle', 7.5, 35.0, 1.0, 1.0, [7.6, 22, 36]),
-    S('manakamana', 'heritage', 'hills', -47.4, -7.4, 3.7, 1.4, [20, -14, 18]), S('tea', 'craft', 'hills', -10.2, -7.0, 1.2, 2.8, [14, 12, 24], { far: 1 }), S('panda', 'wildlife', 'hills', -15.4, -7.6, 1.6, 0.8, [5.2, 10, 16]), S('tsum', 'trekking', 'hills', -13, -1.8, 1.9, 0.8, [9, 18, 14]),
+    S('manakamana', 'heritage', 'hills', -47.4, -7.4, 3.7, 1.4, [20, -14, 18]), S('tea', 'craft', 'hills', -10.2, -7.0, 1.2, 2.8, [14, 12, 24], { far: 1 }), S('panda', 'wildlife', 'hills', -15.4, -7.6, 1.6, 0.8, [5.2, 10, 16]), S('gurans', 'flowers', 'hills', -21.4, -5.5, 2.1, 1.0, [5.6, 30, 12]), S('tsum', 'trekking', 'hills', -13, -1.8, 1.9, 0.8, [9, 18, 14]),
     S('bridge', 'trekking', 'hills', 4.5, 0.3, 7.0, 1.6, [22, 8, 12]), S('swing', 'heritage', 'hills', 0.4, 3.4, 3.2, 1.0, [9.5, 20, 12]), S('bulls', 'heritage', 'hills', -4.6, 4.6, 1.0, 1.0, [7.4, 10, 18]),
     S('phewa', 'lakes', 'lake', 31.1, 19.6, 3.5, 2.4, [19, 14, 17], { far: 1 }), S('peace', 'heritage', 'lake', 49.6, 6.6, 6.0, 2.4, [18, 10, 14]), S('glider', 'adventure', 'lake', 34, 19, 10.4, 1.5, [20, 34, 7], { with: 'glider' }),
     S('zip', 'adventure', 'lake', 17.3, 1.3, 2.2, 0.9, [21, 24, 12]), S('raft', 'adventure', 'lake', 5.4, 2.6, 1.0, 1.4, [15, 22, 22]), S('tuin', 'adventure', 'lake', 0.6, -3.0, 2.9, 0.9, [15, 18, 17]), S('honey', 'adventure', 'lake', 19.4, 3.3, 2.6, 1.6, [8.4, 30, 3]),
@@ -17,7 +17,7 @@ export const SPOTS = [
     S('yeti', 'trekking', 'everest', 31.2, -17.0, 1.3, 0.9, [8, -34, 14], { egg: 1 }), S('kusunda', 'heritage', 'jungle', -21.0, 32.2, 0.9, 0.9, [7, 10, 16], { egg: 1 }),
 ];
 /** Stops of the guided tour, in order. */
-export const TOUR = ['stupa', 'nyatapola', 'pashupati', 'janakpur', 'rhino', 'lumbini', 'manakamana', 'mustang', 'tea', 'phewa', 'gokyo', 'everest'];
+export const TOUR = ['stupa', 'nyatapola', 'lakhe', 'pashupati', 'janakpur', 'rhino', 'lumbini', 'manakamana', 'mustang', 'gurans', 'tea', 'phewa', 'gokyo', 'everest'];
 export const FOLK = {
     town: [['newarw', -11.5, 21.4, 0.45, 1], ['newarm', -12.05, 21.95, 0.35, 1.02], ['person4', 0.78, 15.25, 1.4, 1, 0, 1.5, 2.44], ['person5', 0.8, 17.3, 1.6, 1, 0, 1.5, 2.44], ['person4', -5.7, 15.3, 1.3, 1, 0, 1.5, 2.44], ['person3', -5.55, 17.45, 1.9, 1, 0, 1.5, 2.44], ['bahunw', 1.72, 15.75, 1.57, 0.98, 0, 1.5, 2.08], ['sadhu', 1.50, 18.45, 1.57, 1, 0, 1.5, 2.20], ['sadhu', 1.50, 14.15, 1.3, 1, 0, 1.5, 2.20], ['sadhu', -4.25, 18.05, 2.9, 0.98, 0, 1.5, 2.44], ['person1', 5.15, 19.5, -2.3, 1, 0.03], ['person3', 5.6, 19.2, -2.2, 1, 0.03], ['person1', -15.05, 27.15, 3.3, 1], ['person3', 13.75, 21.45, -2.4, 1], ['person5', 12.55, 20.4, 0.75, 1], ['person7', -15.4, 25.6, 0.1, 1], ['person4', -10.65, 24.45, 0.05, 1], ['madal', -8.05, 23.55, 0.25, 1, 0.03], ['sarangi', -7.3, 23.6, -0.15, 1, 0.03], ['person5', -44.7, 28.95, 3.0, 1], ['person3', 7.2, 24.6, 0.12, 1, 0.08, 1.5]],
     plain: [['tiger', 2.6, 36.5, -0.75, 1.35], ['peacock', -1.9, 32.8, 0.15, 1.05], ['monk', -32.95, 31.85, -0.7, 1.05], ['madhesim', 14.95, 39.45, 0.15, 1.02, 0, 1.5, 2.145], ['madhesiw', 15.45, 39.55, -0.25, 1.0, 0, 1.5, 2.145], ['madhesiw', 15.0, 38.55, 3.0, 0.98, 0, 1.5, 2.145], ['madhesim', 15.5, 38.4, 3.3, 0.98, 0, 1.5, 2.145], ['person2', -21.0, 32.2, 0.5, 0.98]],
@@ -29,6 +29,8 @@ export const FOLK = {
 };
 /** The two bulls that lock horns at Maghe Sankranti: x, z, facing, size. */
 export const BULLS = [[-5.28, 4.6, 1.571, 1.05], [-3.92, 4.6, -1.571, 1.05]];
+/** The Lakhe's dancing ground: x, z, facing. */
+export const LAKHE = [-8.2, 17.9, 0.62];
 /* Lines and paths of the things that move here. */
 export const ZIP = { a: [17.3, 1.75, 1.3], b: [-2.2, 1.55, 6.8] }; // y is height above the ground
 /** The honey cliff: where the rope ladder leaves the overhang, how long it hangs, and where the hunter stands on it; the comb he cuts; the basket's pulley; the smoky fire. */

@@ -88,6 +88,26 @@ export const figure = (mode = 'crowd') => mat({ defines: { [mode.toUpperCase()]:
   #endif`,
     f: /* glsl */ `varying vec3 vW, vN, vC, vL; void main(){ vec3 V=normalize(uEye-vW), N=normalize(vN); vec3 c=shade(vC,N,V,.78,0.,vL); c+=vC*sunC()*vL.x*.10*pow(1.-max(dot(N,V),0.),2.); ${END} }`,
 });
+/** Dancers: each corner follows two of the bones in `rows` (three rows of a matrix each); loose hair and cloth trail behind. */
+export const dancers = (rows, foot) => mat({
+    side: THREE.DoubleSide, u: { uB: { value: rows }, uF: { value: foot } }, defines: { ROWS: rows.length, WHO: foot.length },
+    v: MOVING + /* glsl */ `
+  attribute vec4 col, skin; uniform vec4 uB[ROWS]; uniform vec3 uF[WHO]; varying vec3 vW, vN, vC, vL;
+  void main(){ int a=int(skin.x+.5)*3, b=int(skin.y+.5)*3; float k=skin.z/255., f=skin.w/255.; vec4 p=vec4(position/8000.,1.);
+    vec4 r0=mix(uB[a],uB[b],k), r1=mix(uB[a+1],uB[b+1],k), r2=mix(uB[a+2],uB[b+2],k); vec3 w=vec3(dot(r0,p),dot(r1,p),dot(r2,p));
+    w+=vec3(sin(uT*7.3+p.y*9.+p.x*5.),.5*sin(uT*9.1+p.x*11.),sin(uT*6.1+p.y*7.+p.z*6.))*.011*f;
+    vW=w; vN=vec3(dot(r0.xyz,normal),dot(r1.xyz,normal),dot(r2.xyz,normal)); vC=pow(col.rgb,vec3(2.2)); vL=around(uF[a/30]); vL.z=max(vL.z,.2); vL.y*=.25+.75*min(col.a*1.5,1.); gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); }`,
+    f: /* glsl */ `varying vec3 vW, vN, vC, vL; void main(){ vec3 V=normalize(uEye-vW), N=normalize(vN); if(dot(N,V)<0.) N=-N; vec3 c=shade(vC,N,V,.62,0.,vL); c+=vC*sunC()*vL.x*.10*pow(1.-max(dot(N,V),0.),2.); ${END} }`,
+});
+/** Petals and leaves of the rhododendron: sunlight glows through the petals, the leaves are leathery. */
+export const bloom = () => mat({
+    side: THREE.DoubleSide,
+    v: MOVING + /* glsl */ `
+  attribute vec3 tone; attribute vec2 ph, lit; varying vec3 vW, vC, vL, vR; varying float vP;
+  void main(){ vec4 w=modelMatrix*instanceMatrix*vec4(position,1.); vR=mat3(instanceMatrix)*(position-vec3(0.,.02,0.)); vec3 o=instanceMatrix[3].xyz; float s=sin(uT*1.5+o.x*3.+o.z*2.)+.5*sin(uT*3.1+o.x*7.); w.xyz+=vec3(s,.4*s,.7*s)*.006*(.6+ph.x); vW=w.xyz; vC=pow(tone,vec3(2.2)); vP=ph.y; vec3 g=around(o); vL=vec3(lit.x*max(g.x,.55),lit.y*(.55+.45*ph.x),g.z); gl_Position=projectionMatrix*viewMatrix*w; }`,
+    f: /* glsl */ `varying vec3 vW, vC, vL, vR; varying float vP; void main(){ vec3 N=normalize(cross(dFdx(vW),dFdy(vW))), V=normalize(uEye-vW); bool under=!gl_FrontFacing; if(dot(N,V)<0.) N=-N; vec3 a=vC; if(vP>.5) N=normalize(N*.45+normalize(vR)); else if(under) a=mix(a,vec3(.16,.12,.06),.6);
+    float s=dot(N,uSun); vec3 c=shade(a,N,V,vP>.5?.55:.42,0.,vL)+a*sunC()*vL.x*max(-s,0.)*(vP>.5?.55:.18); ${END} }`,
+});
 /** Thin cloth that lets sunlight glow through. */
 export const cloth = (flag) => mat({
     side: THREE.DoubleSide, u: flag ? { map: { value: flag } } : {}, defines: flag ? { FLAG: 1 } : {},

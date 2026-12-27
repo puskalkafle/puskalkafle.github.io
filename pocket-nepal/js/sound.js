@@ -1,10 +1,13 @@
 /** Length of each seamless loop in seconds; every file has a quarter second of margin at both ends. */
-const LOOPS = { village: 38, lake: 40, court: 44, pigeons: 38.5, monastery: 42, forest: 46, insects: 28, wind: 38, flags: 34, goats: 26, dusk: 38 };
-const AT = { square: [-11, 18, 10], stupa: [-37, 19, 10], hills: [-34, 0, 13], lake: [30, 20, 15], jungle: [-9, 36, 12], everest: [31, -9, 14] };
+const LOOPS = { village: 38, lake: 40, court: 44, pigeons: 38.5, monastery: 42, forest: 46, insects: 28, wind: 38, flags: 34, goats: 26, dusk: 38, lakhe: 34.2857, gurans: 34 };
+/** Beats in the loop of drums. */
+const BEATS = { lakhe: 64 };
+const AT = { square: [-11, 18, 10], stupa: [-37, 19, 10], hills: [-34, 0, 13], lake: [30, 20, 15], jungle: [-9, 36, 12], everest: [31, -9, 14], dance: [-8.2, 17.9, 5.5], grove: [-21.4, -5.5, 5] };
 /** How loud each recording is in each place: by day, after dark. */
 const MIX = [
     ['court', 'square', 0.07, 0.02], ['pigeons', 'square', 0.15, 0], ['monastery', 'stupa', 0.62, 0.42], ['flags', 'stupa', 0.22, 0.22], ['village', 'hills', 0.9, 0.12], ['goats', 'hills', 0.36, 0.08], ['lake', 'lake', 1, 0.7], ['village', 'lake', 0.14, 0],
-    ['forest', 'jungle', 0.85, 0.05], ['insects', 'jungle', 0.24, 0.5], ['wind', 'everest', 1.1, 1.2], ['flags', 'everest', 0.45, 0.45], ['wind', 'sky', 0.34, 0.34], ['village', 'sky', 0.16, 0], ['dusk', 'square', 0, 0.2], ['dusk', 'stupa', 0, 0.35], ['dusk', 'hills', 0, 0.75], ['dusk', 'lake', 0, 0.6], ['dusk', 'jungle', 0, 0.6], ['dusk', 'sky', 0, 0.3]
+    ['forest', 'jungle', 0.85, 0.05], ['insects', 'jungle', 0.24, 0.5], ['wind', 'everest', 1.1, 1.2], ['flags', 'everest', 0.45, 0.45], ['wind', 'sky', 0.34, 0.34], ['village', 'sky', 0.16, 0], ['dusk', 'square', 0, 0.2], ['dusk', 'stupa', 0, 0.35], ['dusk', 'hills', 0, 0.75], ['dusk', 'lake', 0, 0.6], ['dusk', 'jungle', 0, 0.6], ['dusk', 'sky', 0, 0.3],
+    ['lakhe', 'dance', 0.42, 0.38], ['gurans', 'grove', 0.9, 0.06]
 ];
 export class Sound {
     file;
@@ -80,7 +83,9 @@ export class Sound {
                 s.connect(g).connect(this.bus.get(z).in);
                 e.g.set(z, g);
             }
-        s.start(0, 0.12 + Math.random() * LOOPS[n] * 0.9);
+        const from = Math.random() * LOOPS[n] * 0.9;
+        e.t0 = c.currentTime - from;
+        s.start(0, 0.12 + from);
         this.mix();
     }
     /** Sets every level from the view. Called a few times a second. */
@@ -89,6 +94,8 @@ export class Sound {
         if (!c || !this.on)
             return;
         const { x, z, yaw, dist } = this.view, near = Math.min(1, Math.max(0.10, 1.18 - (dist - 8) / 112)), t = c.currentTime, set = (p, v) => p.setTargetAtTime(v, t, 0.55);
+        // close to the drums the hymns step back, and the village does so for the birds in the grove
+        const quiet = { dance: this.bus.get('dance').w, grove: this.bus.get('grove').w };
         for (const [n, b] of this.bus) {
             if (n === 'sky') {
                 b.w = Math.min(1, 0.08 + dist / 140);
@@ -97,7 +104,7 @@ export class Sound {
             }
             const [ax, az, r] = AT[n], dx = ax - x, dz = az - z, w = Math.exp(-(((dx * dx + dz * dz) / (r * r)) * (0.35 + 0.65 * near))) * near;
             b.w = w;
-            set(b.in.gain, w);
+            set(b.in.gain, w * (n === 'square' ? 1 - 0.8 * quiet.dance : n === 'hills' ? 1 - 0.5 * quiet.grove : 1));
             set(b.tone.frequency, 700 + 15000 * near * near);
             set(b.pan.pan, Math.max(-0.75, Math.min(0.75, (dx * Math.cos(yaw) - dz * Math.sin(yaw)) / (dist * 0.35 + 8))));
         }
@@ -114,6 +121,9 @@ export class Sound {
             }
         }
     }
+    /** Which beat of a rhythm is being heard now, or null while it is silent. */
+    beat(n) { const e = this.beds.get(n), c = this.c; if (!this.on || !e?.t0 || c.state !== 'running')
+        return null; return (c.currentTime - (c.outputLatency || 0) - e.t0) / LOOPS[n] * BEATS[n]; }
     /** Struck metal: a set of partials that fade at their own pace. */
     bell(zone, f, v, len, hall = 0.6, parts = [[0.5, 0.35], [1, 1], [1.19, 0.5], [1.56, 0.35], [2, 0.42], [2.66, 0.25], [3.76, 0.14]]) {
         const c = this.c, b = this.bus.get(zone), t = c.currentTime + 0.02, m = c.createGain(), h = c.createGain();

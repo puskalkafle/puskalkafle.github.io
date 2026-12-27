@@ -6,6 +6,8 @@ import { POLES, cableLine, span } from './buildings.js';
 import { KIDS, KITES, KORA, LOOPS, TRAILS, circuit, flat } from './routes.js';
 import { CAMP, FARM, GRAZING, STAND, STROLL } from './spots.js';
 import { HONEY, BULLS, CANOE, FOLK, SWING, TUIN, WHEELS, ZIP } from './sites.js';
+import { gurans } from './gurans.js';
+import { lakhe } from './lakhe.js';
 import { SUN, built, cloth, eye, figure, night, underfoot } from './shade.js';
 /* ------------------------------------------------ vehicles */
 const wheels = (b, l, w, r = 0.13) => { for (const x of [-1, 1])
@@ -33,7 +35,9 @@ export class Movers {
     fig = figure();
     shade;
     feet = 0;
-    constructor(I, world) {
+    /** Where the drums are in their loop, in beats, while they can be heard. */
+    drums = null;
+    constructor(I, world, more) {
         this.I = I;
         this.world = world;
         const g = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
@@ -49,6 +53,8 @@ export class Movers {
         this.air();
         this.boats();
         this.stories();
+        lakhe(this, more);
+        gurans(this, more);
         this.prayer(I.layout.flags);
         this.national();
         this.shade.count = this.feet;
@@ -486,8 +492,8 @@ export class Movers {
         const o = this.o;
         this.ticks.push(t => { S.forEach((s, i) => { const a = s.a + Math.sin(t * s.v * 3 + s.q) * 0.12, r = rim(a) * 0.992, dir = Math.cos(t * s.v * 3 + s.q) * s.v > 0 ? 1 : -1; const x = Math.cos(a) * r * IW, z = Math.sin(a) * r * ID, by = this.I.y(x * 0.99, z * 0.99); o.position.set(x, Math.max(lv - s.d - 0.15, by + 0.2), z); o.rotation.set(0, Math.atan2(-Math.sin(a) * IW * dir, Math.cos(a) * ID * dir) + Math.sin(t * 6 + i) * 0.2, 0); o.scale.setScalar(by < lv - 0.8 ? 1.1 : 0); o.updateMatrix(); m.setMatrixAt(i, o.matrix); }); m.instanceMatrix.needsUpdate = true; });
     }
-    /** One soft shadow for something that never moves. */
-    cast(x, y, z, w, tall) { const h = Math.hypot(SUN.x, SUN.z), sx = -SUN.x / h, sz = -SUN.z / h, l = tall * h / SUN.y, b = w * 0.45, x0 = x - sx * b, z0 = z - sz * b, Z = new THREE.Vector3(sx * (l + b), Math.max(-0.5 * l, Math.min(0.5 * l, this.I.y(x + sx * l, z + sz * l) - y)), sz * (l + b)), X = new THREE.Vector3(-sz, 0, sx).multiplyScalar(-w), Y = new THREE.Vector3().crossVectors(Z, X).normalize(); this.shade.setMatrixAt(this.feet++, new THREE.Matrix4().makeBasis(X, Y, Z).setPosition(x0 + Z.x / 2, y + Z.y / 2 + 0.025, z0 + Z.z / 2)); }
+    /** One soft shadow, for something that never moves or, with a slot of its own, for something that does. */
+    cast(x, y, z, w, tall, slot = this.feet++) { const h = Math.hypot(SUN.x, SUN.z), sx = -SUN.x / h, sz = -SUN.z / h, l = tall * h / SUN.y, b = w * 0.45, x0 = x - sx * b, z0 = z - sz * b, Z = new THREE.Vector3(sx * (l + b), Math.max(-0.5 * l, Math.min(0.5 * l, this.I.y(x + sx * l, z + sz * l) - y)), sz * (l + b)), X = new THREE.Vector3(-sz, 0, sx).multiplyScalar(-w), Y = new THREE.Vector3().crossVectors(Z, X).normalize(); this.shade.setMatrixAt(slot, new THREE.Matrix4().makeBasis(X, Y, Z).setPosition(x0 + Z.x / 2, y + Z.y / 2 + 0.025, z0 + Z.z / 2)); }
     solo = figure('solo');
     one(k) { const o = new THREE.Mesh(this.body(k), this.solo); o.geometry.computeBoundingSphere(); return o; }
     /** Stories told by figures that keep still, and by small things that move only while someone is near enough to see them. */

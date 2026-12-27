@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { eye, time } from './shade.js';
 import { SPOTS } from './sites.js';
-export const TINT = { heritage: 0xd0213f, wildlife: 0x1f9a50, trekking: 0x2f6fd0, lakes: 0x0c97a6, craft: 0xe08a12, adventure: 0x8a4bc0, people: 0x46536b };
+export const TINT = { heritage: 0xd0213f, wildlife: 0x1f9a50, flowers: 0xd6387f, trekking: 0x2f6fd0, lakes: 0x0c97a6, craft: 0xe08a12, adventure: 0x8a4bc0, people: 0x46536b };
 /** Beyond this distance only the places marked `far` keep their pin. */
 const NEAR = 46, FAR = 200;
 export class Pins {

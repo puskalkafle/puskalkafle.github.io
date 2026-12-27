@@ -23,7 +23,7 @@ const PLACES = [
 const stage = $('stage');
 let canvas = $('scene');
 /* ------------------------------------------------ loading */
-const SIZES = { 'clouds.webp': 53814, 'ground-normal.webp': 464292, 'ground.webp': 582800, 'height.png': 510195, 'layout.json': 23987, 'light.webp': 240240, 'mat-color.webp': 857786, 'mat-glow.webp': 41576, 'mat-normal.webp': 385806, 'trees-light.webp': 533790, 'trees.webp': 2305248, 'world.png': 8156823 };
+const SIZES = { 'clouds.webp': 53814, 'ground-normal.webp': 464292, 'ground.webp': 582800, 'height.png': 510195, 'layout.json': 23987, 'light.webp': 240240, 'mat-color.webp': 857786, 'mat-glow.webp': 41576, 'mat-normal.webp': 385806, 'more.png': 1259468, 'trees-light.webp': 533790, 'trees.webp': 2305248, 'world.png': 8156823 };
 let got = 0, again = false;
 const step = (f, text) => { if (again || !document.getElementById('trip'))
     return; document.getElementById('stuck')?.remove(); $('trip').style.setProperty('--p', String(f)); $('load-text').textContent = text; $('load-n').textContent = Math.round(f * 100) + '%'; $('trip').setAttribute('aria-valuenow', String(Math.round(f * 100))); };
@@ -98,7 +98,7 @@ async function build() {
     scene = new THREE.Scene();
     cam = new THREE.PerspectiveCamera(30, 1, 1, 420);
     maps.tN.value = maps.tHigh.value = null;
-    const L = JSON.parse(new TextDecoder().decode(got['layout.json'])), world = await unpack(got['world.png']);
+    const L = JSON.parse(new TextDecoder().decode(got['layout.json'])), world = await unpack(got['world.png']), more = await unpack(got['more.png']);
     island = new Island();
     await island.load(got['height.png'], L);
     step(0.76, 'Laying brick and slate');
@@ -110,13 +110,14 @@ async function build() {
     maps.tLight.value = await groundLight(got['light.webp']);
     step(0.88, 'Planting rhododendrons');
     await breathe();
-    island.build(world);
+    island.build(world, more);
     scene.add(island.group);
     flora = plants(world);
     scene.add(flora.group);
     step(0.94, 'Hanging the prayer flags');
     await breathe();
-    movers = new Movers(island, world);
+    movers = new Movers(island, world, more);
+    movers.drums = () => sound.beat('lakhe');
     scene.add(movers.group);
     {
         const old = pins;
