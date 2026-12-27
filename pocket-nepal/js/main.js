@@ -423,22 +423,10 @@ $('b-sound').onclick = () => { muted = sound.on; try {
     localStorage.setItem('pn-muted', muted ? '1' : '0');
 }
 catch { /* no storage here */ } void loud(); };
-// Sound is on unless the visitor has turned it off. Browsers keep a page silent until its first tap, click or key, so it starts there, or at once where the browser allows it.
-const WAKE = ['pointerup', 'click', 'keydown'], rouse = (e) => { if (!muted && !sound.on) {
-    if (e && (e.target?.closest?.('#b-sound') || e.key?.toLowerCase() === 'm' || navigator.userActivation?.isActive === false))
-        return;
-    void loud(true);
-} for (const n of WAKE)
-    removeEventListener(n, rouse, true); };
-for (const n of WAKE)
-    addEventListener(n, rouse, true);
-if (!muted)
-    try {
-        const c = new AudioContext();
-        setTimeout(() => { if (c.state === 'running')
-            rouse(); void c.close(); }, 400);
-    }
-    catch { /* no sound here */ }
+// Sound starts once on the first click on the 3D scene (unless the visitor muted it).
+const rouse = () => { if (!muted && !sound.on)
+    void loud(true); };
+canvas.addEventListener('click', rouse, { once: true });
 $('b-pause').onclick = () => { paused = !paused; if (paused)
     guide.hold(); press('b-pause', paused, paused ? 'Play' : 'Pause'); };
 $('b-night').onclick = () => { dark = !dark; sound.dark = dark; press('b-night', dark, dark ? 'Switch to day' : 'Switch to night'); dirty = 3; };
