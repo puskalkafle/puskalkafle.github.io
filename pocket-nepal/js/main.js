@@ -423,10 +423,23 @@ $('b-sound').onclick = () => { muted = sound.on; try {
     localStorage.setItem('pn-muted', muted ? '1' : '0');
 }
 catch { /* no storage here */ } void loud(); };
-// Sound starts once on the first click on the 3D scene (unless the visitor muted it).
+// Respect the saved choice: on by default unless muted. Auto-start when the browser allows it, otherwise start once on the first 3D scene click.
 const rouse = () => { if (!muted && !sound.on)
     void loud(true); };
 canvas.addEventListener('click', rouse, { once: true });
+if (!muted)
+    try {
+        const c = new AudioContext();
+        const tryAuto = () => { if (c.state === 'running') {
+            canvas.removeEventListener('click', rouse);
+            rouse();
+        } void c.close(); };
+        if (c.state === 'running')
+            tryAuto();
+        else
+            setTimeout(tryAuto, 400);
+    }
+    catch { /* no sound here */ }
 $('b-pause').onclick = () => { paused = !paused; if (paused)
     guide.hold(); press('b-pause', paused, paused ? 'Play' : 'Pause'); };
 $('b-night').onclick = () => { dark = !dark; sound.dark = dark; press('b-night', dark, dark ? 'Switch to day' : 'Switch to night'); dirty = 3; };
