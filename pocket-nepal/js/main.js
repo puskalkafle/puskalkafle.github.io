@@ -28,6 +28,7 @@ let got = 0, again = false;
 const step = (f, text) => { if (again || !document.getElementById('trip'))
     return; document.getElementById('stuck')?.remove(); $('trip').style.setProperty('--p', String(f)); $('load-text').textContent = text; $('load-n').textContent = Math.round(f * 100) + '%'; $('trip').setAttribute('aria-valuenow', String(Math.round(f * 100))); };
 const total = Object.values(SIZES).reduce((a, b) => a + b, 0);
+const VER = new URL(import.meta.url).search;
 async function fetched(n) {
     const e = window.__PN__?.[n];
     if (e) {
@@ -36,7 +37,10 @@ async function fetched(n) {
             b[i] = s.charCodeAt(i);
         return b.buffer;
     }
-    const r = await fetch(new URL('../' + (n.startsWith('voice/') ? '' : n.endsWith('.mp3') ? 'audio/' : 'data/') + n, import.meta.url));
+    const url = new URL('../' + (n.startsWith('voice/') ? '' : n.endsWith('.mp3') ? 'audio/' : 'data/') + n, import.meta.url);
+    if (VER)
+        url.search = VER;
+    const r = await fetch(url);
     if (!r.ok || !r.body)
         throw new Error(`${n} did not load (${r.status}).`);
     const P = [], rd = r.body.getReader();
